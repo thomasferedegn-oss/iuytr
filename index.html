@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 5 Comprehensive English Examination - Units 5 & 6</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Ethiopic:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Ethiopic', sans-serif;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- Top Status Bar & Voice Panel -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 transition-shadow duration-200">
+        <div class="max-width-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+                    <!-- Graduation Cap Icon -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Comprehensive English Exam</h1>
+                    <p class="text-[10px] sm:text-xs text-slate-500">Grade 5 (Units 5 & 6 Practice Assessment)</p>
+                </div>
+            </div>
+
+            <!-- British Narrator Panel -->
+            <div class="flex items-center space-x-2">
+                <div id="narratorControls" class="hidden flex items-center space-x-1.5 bg-indigo-50 border border-indigo-100 rounded-full px-3 py-1.5">
+                    <button onclick="toggleNarratorVoice()" id="narratorBtn" class="focus:outline-none" title="Read current content">
+                        <!-- Speaker Icon -->
+                        <svg id="speakerOnIcon" class="w-5 h-5 text-indigo-600 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                    </button>
+                    <span class="text-xs font-semibold text-indigo-700 hidden md:inline">Narrator (UK English)</span>
+                    <button onclick="stopNarrating()" class="text-xs hover:text-red-500 transition-colors px-1" title="Stop Speech">✕</button>
+                </div>
+                <!-- Custom Language Tooltip Info -->
+                <div class="text-[10px] sm:text-xs bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-md text-slate-600 font-medium">
+                    🇬🇧 British Accent Supported
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow flex flex-col max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- 1. ENTRY CARD / REGISTRATION -->
+        <div id="registrationScreen" class="max-w-xl w-full mx-auto my-auto bg-white rounded-2xl shadow-xl border border-slate-200 p-6 sm:p-8 transition-all duration-300 transform scale-100">
+            <div class="text-center mb-6">
+                <span class="inline-block px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider mb-2">English Practice Assessment</span>
+                <h2 class="text-2xl font-extrabold text-slate-900">Enter Student Credentials</h2>
+                <p class="text-sm text-slate-500 mt-1">Please enter your Full Name and ID Number to begin the exam.</p>
+            </div>
+
+            <form id="studentForm" onsubmit="startExam(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Full Name</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </span>
+                        <input type="text" id="studentName" required class="pl-10 block w-full rounded-xl border-slate-300 border bg-slate-50 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm py-3 transition-colors" placeholder="e.g. Almaz Kebede">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">ID Number</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </span>
+                        <input type="text" id="studentId" required class="pl-10 block w-full rounded-xl border-slate-300 border bg-slate-50 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm py-3 transition-colors" placeholder="e.g. G5-9988-26">
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2">
+                        <span>Begin Assessment</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 2. MAIN EXAM SCREEN (HIDDEN BY DEFAULT) -->
+        <div id="examScreen" class="hidden flex-grow grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <!-- Left Side / Top bar: Questions List & Section Progress -->
+            <div class="lg:col-span-1 bg-white border border-slate-200 rounded-2xl p-4 flex flex-col justify-between max-h-[calc(100vh-10rem)] lg:sticky lg:top-24">
+                <div>
+                    <h3 class="text-sm font-bold text-slate-800 mb-3 flex items-center justify-between">
+                        <span>Progress Tracker</span>
+                        <span id="progressText" class="text-indigo-600 text-xs">0/54 Answered</span>
+                    </h3>
+                    
+                    <!-- Global Progress Bar -->
+                    <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden mb-4">
+                        <div id="progressBar" class="bg-indigo-600 h-2.5 rounded-full w-0 transition-all duration-300"></div>
+                    </div>
+
+                    <!-- Jump-to Sections navigation links -->
+                    <div class="space-y-1 mb-4 text-xs">
+                        <button onclick="jumpToSection('A')" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-indigo-50 font-medium text-slate-600 flex justify-between">
+                            <span>Sec A: Vocab Matching</span>
+                            <span id="secAProgress" class="font-bold text-indigo-600">0/8</span>
+                        </button>
+                        <button onclick="jumpToSection('B')" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-indigo-50 font-medium text-slate-600 flex justify-between">
+                            <span>Sec B: Gap Fill</span>
+                            <span id="secBProgress" class="font-bold text-indigo-600">0/7</span>
+                        </button>
+                        <button onclick="jumpToSection('C')" class="w-full text-left px-2.5 py-1.5 rounded-md hover:bg-indigo-50 font-medium text-slate-600 flex justify-between">
+                            <span>Sec C: Grammar MCQ</span>
+                            <span id="secCProgress" class="font-bold text-indigo-600">0/39</span>
+                        </button>
+                    </div>
+
+                    <div class="border-t border-slate-100 pt-3">
+                        <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-2">Question Grid</h4>
+                        <div id="questionGrid" class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-5 gap-1.5 max-h-48 overflow-y-auto custom-scrollbar p-1">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simple Timer & Info Box -->
+                <div class="border-t border-slate-100 pt-3 mt-4 text-xs text-slate-500">
+                    <p class="font-medium">Candidate: <span id="candidateName" class="text-slate-800 font-bold"></span></p>
+                    <p class="font-medium">ID: <span id="candidateId" class="text-slate-800"></span></p>
+                    <p class="mt-2 text-[10px] text-indigo-500 bg-indigo-50 p-2 rounded-lg border border-indigo-100">
+                        💡 Explanations in English & Amharic appear automatically upon answering.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Side: Current Question Workspace -->
+            <div class="lg:col-span-3 flex flex-col justify-between bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-6 min-h-[500px]">
+                
+                <div id="questionContainer" class="flex-grow">
+                    <!-- Dynamic Question UI Injection -->
+                </div>
+
+                <!-- Controls Panel -->
+                <div class="border-t border-slate-200 pt-4 mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center space-x-2">
+                        <button id="backBtn" onclick="navigatePrev()" class="px-4 py-2 text-sm font-medium border border-slate-200 rounded-xl hover:bg-slate-50 text-slate-600 transition-colors flex items-center space-x-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            <span>Back</span>
+                        </button>
+                        <button id="skipBtn" onclick="navigateNext()" class="px-4 py-2 text-sm font-medium border border-slate-200 rounded-xl hover:bg-slate-50 text-slate-600 transition-colors flex items-center space-x-1.5">
+                            <span>Skip / Jump Next</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <button id="speakContextBtn" onclick="readActiveQuestion()" class="flex-1 sm:flex-none px-4 py-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-sm font-semibold rounded-xl transition-all flex items-center justify-center space-x-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                            <span>Listen Question</span>
+                        </button>
+                        <button id="submitExamBtn" onclick="confirmSubmission()" class="hidden px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-md transition-all">
+                            Submit Exam
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. RESULTS DASHBOARD & SCORE REPORT (HIDDEN BY DEFAULT) -->
+        <div id="resultsScreen" class="hidden max-w-4xl w-full mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 space-y-8 animate-fade-in">
+            <!-- Header Result Card -->
+            <div class="bg-gradient-to-r from-indigo-900 to-indigo-800 rounded-2xl p-6 text-white text-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10">
+                    <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,100 100,0 100,100" fill="white"/></svg>
+                </div>
+                <div class="relative z-10">
+                    <span class="inline-block bg-indigo-500/30 text-indigo-200 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-3">Assessment Summary Report</span>
+                    <h2 id="finalScoreText" class="text-4xl sm:text-5xl font-extrabold">-- / 54</h2>
+                    <p id="gradeFeedbackText" class="text-lg font-medium text-indigo-200 mt-2">Processing answers...</p>
+                    <div class="mt-4 flex flex-wrap justify-center gap-4 text-xs font-semibold">
+                        <span class="bg-indigo-700/50 px-3 py-1.5 rounded-lg border border-indigo-500/20">Name: <span id="rName" class="text-white font-bold"></span></span>
+                        <span class="bg-indigo-700/50 px-3 py-1.5 rounded-lg border border-indigo-500/20">ID: <span id="rId" class="text-white font-bold"></span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Statistics Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center space-x-3.5">
+                    <div class="p-3 bg-indigo-100 text-indigo-700 rounded-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">Vocab Score (Sec A)</p>
+                        <p id="secAScore" class="text-lg font-bold text-slate-800">0 / 8</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center space-x-3.5">
+                    <div class="p-3 bg-sky-100 text-sky-700 rounded-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">Gap-Fill Score (Sec B)</p>
+                        <p id="secBScore" class="text-lg font-bold text-slate-800">0 / 7</p>
+                    </div>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center space-x-3.5">
+                    <div class="p-3 bg-purple-100 text-purple-700 rounded-xl">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-slate-500 font-semibold">Grammar Score (Sec C)</p>
+                        <p id="secCScore" class="text-lg font-bold text-slate-800">0 / 39</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Teacher Notification / Submission Panel -->
+            <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1 text-center sm:text-left">
+                    <h3 class="font-bold text-indigo-900 text-sm">Send Scores to Teacher</h3>
+                    <p class="text-xs text-indigo-700">Send an official results notification to your teacher via your email client.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 justify-center">
+                    <button onclick="sendEmailViaClient()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-md flex items-center space-x-2 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <span>Send to: mesayferedegn2@gmail.com</span>
+                    </button>
+                    <button onclick="copyScoresToClipboard()" class="px-5 py-2.5 bg-white border border-indigo-200 text-indigo-700 font-bold text-xs rounded-xl hover:bg-slate-50 transition-all flex items-center space-x-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        <span>Copy Report</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detailed Question-by-Question Diagnostic Review -->
+            <div>
+                <h3 class="text-base font-extrabold text-slate-800 mb-4 flex items-center space-x-2">
+                    <span>Diagnostic Exam Review</span>
+                    <span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium">Verify Every Answer</span>
+                </h3>
+                <div id="reviewList" class="space-y-4">
+                    <!-- Injected dynamically via JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-100 border-t border-slate-200 py-4 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center text-[11px] text-slate-400 font-medium">
+            English Practice Assessment System &bull; Units 5 & 6 Practice Exam &bull; Dedicated Narrator Active
+        </div>
+    </footer>
+
+    <!-- Custom Modal for Dialogs (Replacements for Alert) -->
+    <div id="customModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 animate-scale-up">
+            <h3 id="modalTitle" class="text-lg font-bold text-slate-900 mb-2">Notice</h3>
+            <p id="modalBody" class="text-xs text-slate-500 leading-relaxed mb-6"></p>
+            <div id="modalFooter" class="flex justify-end space-x-2">
+                <!-- Injected via helper -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Data and State Logic -->
+    <script>
+        // Global State Objects
+        let studentName = "";
+        let studentId = "";
+        let currentIdx = 0;
+        let examFinished = false;
+        let speakActive = false;
+        let speakerVoice = null;
+        const examData = [];
+
+        // Generate matching option items (Column B) for Vocabulary Section
+        const matchingColumns = {
+            A: [
+                { id: "1", text: "Beehive" },
+                { id: "2", text: "Queen" },
+                { id: "3", text: "Drones" },
+                { id: "4", text: "Teamwork" },
+                { id: "5", text: "Apiarists" },
+                { id: "6", text: "Ecosystem" },
+                { id: "7", text: "Contaminate" },
+                { id: "8", text: "Castes" }
+            ],
+            B: [
+                { key: "A", desc: "The male honeybees whose primary biological role is to mate with the queen." },
+                { key: "B", desc: "Beekeepers, also known as professionals who raise and care for honeybees." },
+                { key: "C", desc: "A dynamic biological community of interacting organisms and their physical environment." },
+                { key: "D", desc: "The house or structured enclosure where a colony of honeybees lives." },
+                { key: "E", desc: "To introduce impurities or toxic, hazardous materials into a clean resource." },
+                { key: "F", desc: "The single, long-bodied fertile adult female bee responsible for laying all eggs." },
+                { key: "G", desc: "Distinct social classes or groups of bees within a colony performing set boundaries of work." },
+                { key: "H", desc: "Cooperative effort by a group of individuals working together to achieve a shared goal." }
+            ]
+        };
+
+        // Complete definitions matching logic
+        const vocabularyCorrectAnswers = {
+            "1": "D",
+            "2": "F",
+            "3": "A",
+            "4": "H",
+            "5": "B",
+            "6": "C",
+            "7": "E",
+            "8": "G"
+        };
+
+        // Gap filling choices bank
+        const sentenceWords = ["colonies", "mates", "traditional", "modern", "pollutant", "toxic", "poisonous"];
+
+        // 1. POPULATE EXAM DATA (ALL QUESTIONS ACCORDING TO DOCUMENT AND OFFICIAL KEY)
+        function initExamData() {
+            // Section A: Vocabulary Matching (Questions 1 - 8)
+            matchingColumns.A.forEach((item, index) => {
+                const correctOptionText = matchingColumns.B.find(o => o.key === vocabularyCorrectAnswers[item.id]).desc;
+                examData.push({
+                    id: `A-${item.id}`,
+                    section: 'A',
+                    questionText: `Vocabulary Match: what is the correct definition for "${item.text}"?`,
+                    narratorText: `Match the key word: ${item.text}.`,
+                    type: 'match',
+                    keyword: item.text,
+                    wordId: item.id,
+                    correctOption: vocabularyCorrectAnswers[item.id],
+                    explanationEN: `"${item.text}" correctly matches description ${vocabularyCorrectAnswers[item.id]}: "${correctOptionText}"`,
+                    explanationAM: `"${item.text}" በትክክል ከምድብ ${vocabularyCorrectAnswers[item.id]} ጋር ይገናኛል: "${correctOptionText}"`,
+                    userAnswer: null
+                });
+            });
+
+            // Section B: Sentence Completion (Questions 9 - 15)
+            const gapFillSentences = [
+                { id: "1", text: "Honeybees live in highly structured social groups called ______ that consist of thousands of individual bees.", correct: "colonies" },
+                { id: "2", text: "The fertile queen honeybee ______ with multiple drones during her flight to enable reproduction for the entire hive.", correct: "mates" },
+                { id: "3", text: "The ______ hives built from hollow logs or bark are often less productive and ineffective at protecting bees from hazards.", correct: "traditional" },
+                { id: "4", text: "In contrast, ______ wooden boxes are much safer and superior for harvesting neat and large amounts of honey safely.", correct: "modern" },
+                { id: "5", text: "Silt from construction or severe flooding acts as a natural ______ that spoils the biological quality of river systems.", correct: "pollutant" },
+                { id: "6", text: "Industrial wastewater frequently carries highly ______ chemicals that rapidly lower oxygen and cause aquatic animals to die.", correct: "toxic" },
+                { id: "7", text: "Drinking severely contaminated or ______ water can cause extreme human health disasters like cholera and typhoid.", correct: "poisonous" }
+            ];
+
+            gapFillSentences.forEach((item, index) => {
+                examData.push({
+                    id: `B-${item.id}`,
+                    section: 'B',
+                    questionText: item.text,
+                    narratorText: `Complete the sentence: ${item.text.replace('______', 'blank')}`,
+                    type: 'gapfill',
+                    correctOption: item.correct,
+                    explanationEN: `"${item.correct}" is correct here because it perfectly completes the sentence's ecological context and semantics.`,
+                    explanationAM: `"${item.correct}" የሚለው ቃል ዓረፍተ ነገሩን በትርጉም እና በዐውደ-ጽሑፍ ደረጃ ሙሉ ያደርገዋል።`,
+                    userAnswer: null
+                });
+            });
+
+            // Section C: MCQ Questions (Questions 16 - 54) -> Map precisely from pages 2 to 6 of PDF!
+            const mcqs = [
+                {
+                    text: "Yesterday morning, the students ______ hard to clean the entire school compound.",
+                    opts: ["push", "pushed", "pushes", "pushing"],
+                    correct: "pushed",
+                    explainEN: "'pushed' is correct because 'Yesterday morning' establishes a past simple event using the regular past tense suffix '-ed'.",
+                    explainAM: "'Yesterday morning' (ትላንት ጠዋት) ድርጊቱ የተከናወነው ባለፈው ጊዜ መሆኑን ስለሚገልፅ፣ የ push ያለፈ ጊዜ 'pushed' ይሆናል።"
+                },
+                {
+                    text: "______ Doni complete his English worksheet yesterday afternoon?",
+                    opts: ["Do", "Does", "Did", "Done"],
+                    correct: "Did",
+                    explainEN: "'Did' is the correct auxiliary verb used to make questions in the simple past tense.",
+                    explainAM: "ባለፈ ጊዜ ውስጥ ጥያቄ ለመጠየቅ 'Did' የሚለውን ረዳት ግስ መጠቀም አለብን።"
+                },
+                {
+                    text: "Feye ______ the textbook to the primary school library last Friday afternoon.",
+                    opts: ["return", "returned", "returning", "returns"],
+                    correct: "returned",
+                    explainEN: "'last Friday afternoon' denotes simple past action, requiring the past form 'returned'.",
+                    explainAM: "'last Friday afternoon' ያለፈን ጊዜ ስለሚጠቁም 'returned' ትክክለኛ የግስ መልክ ነው።"
+                },
+                {
+                    text: "We ______ our team math problems during the tutorial session last Wednesday.",
+                    opts: ["solve", "solved", "solving", "solves"],
+                    correct: "solved",
+                    explainEN: "'solved' matches simple past requirements highlighted by 'last Wednesday'.",
+                    explainAM: "'last Wednesday' ያለፈውን ረቡዕ ስለሚገልጽ 'solved' የተባለው ያለፈ ጊዜ ግስ ትክክለኛ መልስ ነው።"
+                },
+                {
+                    text: "Adanu did not ______ the food dish, so a honeybee flew directly into it.",
+                    opts: ["cover", "covered", "covering", "covers"],
+                    correct: "cover",
+                    explainEN: "After 'did not', the main verb must return to its base/infinitive form ('cover').",
+                    explainAM: "'did not' ከሚለው ረዳት ግስ በኋላ የሚመጣው ዋናው ግስ ወደ መጀመሪያው መልክ (base form) ይመለሳል፤ ስለዚህ 'cover' ይሆናል።"
+                },
+                {
+                    text: "Why did you ______ the old teacher when he walked past the school gate?",
+                    opts: ["ask", "asked", "asking", "asks"],
+                    correct: "ask",
+                    explainEN: "In simple past question constructions involving 'did', the main verb is in base form ('ask').",
+                    explainAM: "በ 'did' በሚጀምሩ ያለፈ ጊዜ ጥያቄዎች ውስጥ፣ ዋናው ግስ ወደ መጀመሪያው መልክ 'ask' ይመለሳል።"
+                },
+                {
+                    text: "The lazy young sons ______ a spot deeply but found absolutely no buried gold coins.",
+                    opts: ["dig", "dug", "digged", "digging"],
+                    correct: "dug",
+                    explainEN: "'dug' is the irregular past tense of 'dig'.",
+                    explainAM: "'dug' የ 'dig' (መቆፈር) መደበኛ ያልሆነ ያለፈ ጊዜ ግስ መልክ ነው።"
+                },
+                {
+                    text: "Once, there ______ an old man who had four energetic but extremely lazy sons.",
+                    opts: ["is", "was", "were", "are"],
+                    correct: "was",
+                    explainEN: "'was' is the past form of the linking verb 'to be' suited for a singular subject ('an old man').",
+                    explainAM: "ስለ አንድ ሰው ('an old man') ባለፈው ጊዜ ታሪክ ውስጥ ለማውራት 'was' የሚለውን ቃል እንጠቀማለን።"
+                },
+                {
+                    text: "The four sons sold their vegetables at a high price and ______ a large amount of money.",
+                    opts: ["earn", "earned", "earning", "earns"],
+                    correct: "earned",
+                    explainEN: "'earned' fits this past tense list, parallel to 'sold'.",
+                    explainAM: "ድርጊቱ የተፈፀመው ባለፈው ጊዜ ስለሆነ እና ከ 'sold' ጋር ተያይዞ ስለሚሄድ 'earned' ትክክለኛ መልስ ነው።"
+                },
+                {
+                    text: "The old man fell sick and ______ away peacefully a few days later.",
+                    opts: ["pass", "passed", "past", "passing"],
+                    correct: "passed",
+                    explainEN: "The phrasal verb 'passed away' signifies dying peacefully in the past.",
+                    explainAM: "'passed away' ማለት በሰላም ማለፍ ወይም መሞትን የሚገልፅ ባለፈ ጊዜ ውስጥ የተደረገ ድርጊት ነው።"
+                },
+                {
+                    text: "I ______ my lost textbook underneath the classroom table this morning.",
+                    opts: ["find", "found", "finded", "finding"],
+                    correct: "found",
+                    explainEN: "'found' is the correct irregular simple past of 'find'.",
+                    explainAM: "'found' የ 'find' (ማግኘት) መደበኛ ያልሆነ ያለፈ ጊዜ ግስ መልክ ነው።"
+                },
+                {
+                    text: "Halefom ______ to Helen during the formal phone conversation yesterday.",
+                    opts: ["speak", "spoke", "spoken", "speaks"],
+                    correct: "spoke",
+                    explainEN: "'spoke' is the irregular simple past form of 'speak'.",
+                    explainAM: "'spoke' የ 'speak' (ማውራት) መደበኛ ያልሆነ ያለፈ ጊዜ ግስ መልክ ነው።"
+                },
+                {
+                    text: "We went shopping at the local market center and I ______ a protective glove set.",
+                    opts: ["buy", "buyed", "bought", "buying"],
+                    correct: "bought",
+                    explainEN: "'bought' is the irregular past tense of 'buy'.",
+                    explainAM: "'bought' የ 'buy' (መግዛት) መደበኛ ያልሆነ ያለፈ ጊዜ መልክ ነው።"
+                },
+                {
+                    text: "Did you ______ well in your bed last night before the morning examination?",
+                    opts: ["sleep", "slept", "sleeping", "sleeps"],
+                    correct: "sleep",
+                    explainEN: "With auxiliary 'Did', the main verb uses its base/infinitive form ('sleep').",
+                    explainAM: "በ 'Did' ለተጀመረው ጥያቄ ዋናው ግስ ወደ መጀመሪያው ይዘቱ 'sleep' ይመለሳል።"
+                },
+                {
+                    text: "The clever tortoise ______ the bees' new drum completely beneath his hard shell.",
+                    opts: ["hide", "hid", "hidden", "hided"],
+                    correct: "hid",
+                    explainEN: "'hid' is the irregular past form of the verb 'hide'.",
+                    explainAM: "'hid' የ 'hide' (መደበቅ) መደበኛ ያልሆነ ያለፈ ጊዜ ግስ ነው።"
+                },
+                {
+                    text: "The wind ______ fiercely, causing several old dry twigs to drop off the trees.",
+                    opts: ["blow", "blew", "blown", "blowed"],
+                    correct: "blew",
+                    explainEN: "'blew' is the irregular simple past form of 'blow'.",
+                    explainAM: "'blew' የ 'blow' (መንፈስ) መደበኛ ያልሆነ ያለፈ ጊዜ ግስ መልክ ነው።"
+                },
+                {
+                    text: "The school bell ______ loudly at noon, and all the children went straight home.",
+                    opts: ["ring", "rang", "rung", "ringed"],
+                    correct: "rang",
+                    explainEN: "'rang' is the irregular simple past form of 'ring'.",
+                    explainAM: "'rang' የ 'ring' (ደወል መምታት) መደበኛ ያልሆነ ያለፈ ጊዜ ግስ መልክ ነው።"
+                },
+                {
+                    text: "My teacher ______ me to draw an accurate map showing our regional water sources.",
+                    opts: ["tell", "told", "telled", "telling"],
+                    correct: "told",
+                    explainEN: "'told' is the irregular simple past form of the verb 'tell'.",
+                    explainAM: "'told' የ 'tell' (መንገር) መደበኛ ያልሆነ ያለፈ ጊዜ መልክ ነው።"
+                },
+                {
+                    text: "Yesterday, Thomas ______ a beautiful picture of a worker bee inside his notebook.",
+                    opts: ["draw", "drew", "drawn", "drawed"],
+                    correct: "drew",
+                    explainEN: "'drew' is the irregular past tense of 'draw'.",
+                    explainAM: "'drew' የ 'draw' (መሳል) መደበኛ ያልሆነ ያለፈ ጊዜ ግስ መልክ ነው።"
+                },
+                {
+                    text: "Honey is a sweet fluid. ______ is produced by bees from plant nectars.",
+                    opts: ["He", "She", "It", "They"],
+                    correct: "It",
+                    explainEN: "'It' is the personal pronoun used to replace singular non-human nouns like 'Honey'.",
+                    explainAM: "'It' እንደ ማር (Honey) ላሉ ግዑዝ ወይም ነጠላ ስሞች የሚተካ ተውላጠ ስም ነው።"
+                },
+                {
+                    text: "The primary school boys took ______ football kit with them to the field.",
+                    opts: ["him", "her", "them", "their"],
+                    correct: "their",
+                    explainEN: "'their' is the plural possessive determiner referring to ownership by 'the boys'.",
+                    explainAM: "'their' ማለት የልጆቹን ይዞታ (የእነሱን) የሚገልፅ ባለቤትነትን የሚያሳይ ቃል ነው።"
+                },
+                {
+                    text: "Tomas took his structural engineering data sheets with ______ to the city office.",
+                    opts: ["him", "his", "he", "himself"],
+                    correct: "him",
+                    explainEN: "'him' is the correct objective pronoun following the preposition 'with'.",
+                    explainAM: "'with' ከሚለው መስተዋድድ በመቀጠል 'him' (እሱን) የተባለውን ተሳቢ ተውላጠ ስም መጠቀም አለብን።"
+                },
+                {
+                    text: "Hanna lost her cell phone yesterday, but I found one today and it is surely ______",
+                    opts: ["she", "her", "hers", "she's"],
+                    correct: "hers",
+                    explainEN: "'hers' is a possessive pronoun meaning 'belonging to her' and functions without a following noun.",
+                    explainAM: "'hers' ማለት ያለ ተጨማሪ ስም የሚቀመጥና የሷ መሆኑን የሚያመለክት የባለቤትነት ተውላጠ ስም ነው።"
+                },
+                {
+                    text: "Can you come to our cooperative group study meeting along with ______?",
+                    opts: ["we", "us", "our", "ours"],
+                    correct: "us",
+                    explainEN: "'us' is the objective pronoun corresponding to the group including the speaker.",
+                    explainAM: "'along with' ከሚለው መስተዋድድ በመቀጠል 'us' (እኛን/ከእኛ ጋር) የሚለውን ተሳቢ ተውላጠ ስም እንጠቀማለን።"
+                },
+                {
+                    text: "That hard-working primary student is named Abebe; ______ is my younger brother.",
+                    opts: ["he", "him", "his", "himself"],
+                    correct: "he",
+                    explainEN: "'he' is the subject pronoun needed to initiate the new clause referring to Abebe.",
+                    explainAM: "'Abebe' ወንድ በመሆኑና አዲስ ዓረፍተ ነገር ስለሚጀምር ባለቤት ተውላጠ ስም 'he' እንጠቀማለን።"
+                },
+                {
+                    text: "Some people prefer to hide ______ true emotional feelings during stressful public talks.",
+                    opts: ["their", "theirs", "them", "they're"],
+                    correct: "their",
+                    explainEN: "'their' is the possessive adjective used before the noun phrase 'true emotional feelings'.",
+                    explainAM: "'their' የተባለው ቃል ከስም በፊት ገብቶ ባለቤትነትን (የእነሱን ስሜት) ለመግለጽ ያገለግላል።"
+                },
+                {
+                    text: "Could you please hand that English grammar reference book to me? It is ______",
+                    opts: ["my", "mine", "me", "I"],
+                    correct: "mine",
+                    explainEN: "'mine' is the possessive pronoun used at the end of the clause to state absolute ownership.",
+                    explainAM: "'mine' (የእኔ ነው) የሚለው ቃል ዓረፍተ ነገሩ መጨረሻ ላይ ገብቶ ባለቤትነትን ለማሳየት ያገለግላል።"
+                },
+                {
+                    text: "Choose the grammatically correct sentence from the options below:",
+                    opts: [
+                        "The plant lost it's green leaves.",
+                        "The plant lost its green leaves.",
+                        "The plant lost its' green leaves.",
+                        "The plant lost it green leaves."
+                    ],
+                    correct: "The plant lost its green leaves.",
+                    explainEN: "'its' is the singular, non-gendered possessive adjective. 'it's' is a contraction for 'it is' or 'it has' and is incorrect here.",
+                    explainAM: "'its' የዕፅዋቱን (የእሱን) ባለቤትነት የሚያሳይ ሲሆን፤ 'it's' ግን 'it is' ማለት ስለሆነ እዚህ ቦታ ስህተት ነው።"
+                },
+                {
+                    text: "______ expecting an important phone call from the regional office, aren't you?",
+                    opts: ["Your", "You're", "You", "Yours"],
+                    correct: "You're",
+                    explainEN: "'You're' is the contraction of 'You are', forming the continuous verb phrase 'You are expecting...'.",
+                    explainAM: "'You're' ማለት 'You are' (አንተ ነህ/ነሽ) የሚለው ቃል አሕጽሮት ሲሆን ለቀጣይ ድርጊት ያገለግላል።"
+                },
+                {
+                    text: "The movers carefully parked ______ transport van directly in front of our school gates.",
+                    opts: ["their", "they're", "theirs", "there"],
+                    correct: "their",
+                    explainEN: "'their' indicates possessive ownership of the transport van belonging to the movers.",
+                    explainAM: "የጫኝና አውራጆቹን (የእነሱን) መኪና ለመግለፅ 'their' የሚለውን ባለቤትነት አመልካች ቃል እንጠቀማለን።"
+                },
+                {
+                    text: "When ______ mid-day, the local farmers eat their lunch underneath a wide tree shade.",
+                    opts: ["its", "it's", "its'", "it is'"],
+                    correct: "it's",
+                    explainEN: "'it's' is the abbreviation for 'it is', perfectly completing 'When it is mid-day...'.",
+                    explainAM: "'it's' ማለት 'it is' (ሲሆን) የሚለውን የሚወክል አሕጽሮት ቃል ነው።"
+                },
+                {
+                    text: "This is our classmate Biniyam. ______ the most disciplined student in Grade 5.",
+                    opts: ["His", "He's", "He is'", "Him"],
+                    correct: "He's",
+                    explainEN: "'He's' is the contraction for 'He is', which matches the descriptive noun phrase.",
+                    explainAM: "'He's' ማለት 'He is' (እሱ ነው) የሚለውን የሚገልፅ አሕጽሮት ነው።"
+                },
+                {
+                    text: "Beekeeping ______ be classified under farming activities according to agricultural experts.",
+                    opts: ["can", "could", "was able", "are able"],
+                    correct: "can",
+                    explainEN: "'can' is the modal verb representing present general capability or categorisation.",
+                    explainAM: "'can' የሚለው ቃል አጠቃላይ ወቅታዊ ችሎታን ወይም አቅምን ለመግለጽ የሚያገለግል ረዳት ግስ ነው።"
+                },
+                {
+                    text: "When I was a little child ten years ago, I ______ not speak English fluently at all.",
+                    opts: ["can", "could", "cannot", "will"],
+                    correct: "could",
+                    explainEN: "'could' is the past form of modal capacity 'can', suited for 'ten years ago'.",
+                    explainAM: "'ten years ago' (ከአስር ዓመት በፊት) ስለነበረ ሁኔታ ስለሚያወራ 'can' የተባለው ግስ ወደ 'could' ይቀየራል።"
+                },
+                {
+                    text: "______ you please tell me where the holy man's place is located? (Formal Request)",
+                    opts: ["Can", "Could", "Do", "Shall"],
+                    correct: "Could",
+                    explainEN: "'Could' is standard for establishing a highly polite, formal and respectful request.",
+                    explainAM: "በጣም ጨዋነት እና ክብር በተሞላበት መንገድ ጥያቄ ለመጠየቅ 'Could' ትክክለኛ ምርጫ ነው።"
+                },
+                {
+                    text: "My primary school parents ______ fetch clean water from the nearby river, but now they use piped tap water.",
+                    opts: ["use to", "used to", "using to", "used"],
+                    correct: "used to",
+                    explainEN: "'used to' denotes a habitual past action or situation that is no longer occurring.",
+                    explainAM: "'used to' ድሮ ይደረግ የነበረን ነገር ግን አሁን የቀረን ልማድ ለመግለጽ ያገለግላል።"
+                },
+                {
+                    text: "They ______ light up smoky oil lamps before they upgraded to modern solar power units.",
+                    opts: ["used to", "use to", "are used to", "uses to"],
+                    correct: "used to",
+                    explainEN: "'used to' describes their former system of lighting up smoky oil lamps.",
+                    explainAM: "በቀድሞ ጊዜ በዘይት የሚሰሩ መብራቶችን ይጠቀሙ እንደነበር ለመግለፅ 'used to' እንጠቀማለን።"
+                },
+                {
+                    text: "I ______ lots of potato chips when I was younger, but now I prefer nutritious greens.",
+                    opts: ["use to eat", "used to eat", "used to eating", "am used to eat"],
+                    correct: "used to eat",
+                    explainEN: "'used to eat' combines 'used to' with base verb 'eat' to signify past consumption habits.",
+                    explainAM: "'used to eat' ድሮ ድንች ይጠብሱ እንደነበረና አሁን ግን ልማዱ እንደቀረ ለመናገር ተገቢው መዋቅር ነው።"
+                },
+                {
+                    text: "Identify the correct negative form: 'I used to have a beautiful garden when I was young.'",
+                    opts: [
+                        "I didn't used to have a garden.",
+                        "I didn't use to have a garden.",
+                        "I used not to have a garden.",
+                        "I never use to have a garden."
+                    ],
+                    correct: "I didn't use to have a garden.",
+                    explainEN: "The grammatically correct standard negative formulation for 'used to' is 'didn't use to' (reverting 'used' to base form 'use' after 'did').",
+                    explainAM: "የ 'used to' አሉታዊ/አይደለም መልክ 'didn't use to' ነው ('did' ስለገባ 'used' ወደ 'use' ይቀየራል)።"
+                }
+            ];
+
+            mcqs.forEach((item, index) => {
+                examData.push({
+                    id: `C-${index + 1}`,
+                    section: 'C',
+                    questionText: item.text,
+                    narratorText: `Grammar Question: ${item.text.replace('______', 'blank')}`,
+                    type: 'mcq',
+                    options: item.opts,
+                    correctOption: item.correct,
+                    explanationEN: item.explainEN,
+                    explanationAM: item.explainAM,
+                    userAnswer: null
+                });
+            });
+        }
+
+        // 2. START THE EXAM
+        function startExam(e) {
+            e.preventDefault();
+            studentName = document.getElementById('studentName').value.trim();
+            studentId = document.getElementById('studentId').value.trim();
+
+            if (!studentName || !studentId) {
+                showModal("Credentials Required", "Please fill out both the Student Name and ID fields to unlock the exam.");
+                return;
+            }
+
+            document.getElementById('candidateName').innerText = studentName;
+            document.getElementById('candidateId').innerText = studentId;
+
+            // Transition UI
+            document.getElementById('registrationScreen').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            document.getElementById('narratorControls').classList.remove('hidden');
+
+            renderQuestionGrid();
+            renderQuestion(0);
+            updateStats();
+
+            // Auto-Narrate Welcome
+            speakText(`Welcome, ${studentName}. You may now begin the exam. Click 'Listen Question' to hear the narrator.`);
+        }
+
+        // 3. RENDER THE PROGRESS NAVIGATION GRID
+        function renderQuestionGrid() {
+            const grid = document.getElementById('questionGrid');
+            grid.innerHTML = '';
+            
+            examData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${idx}`;
+                btn.className = `h-8 w-8 text-xs font-bold rounded-lg border transition-all flex items-center justify-center ${
+                    q.userAnswer ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm' : 'bg-white border-slate-200 text-slate-500 hover:border-indigo-300 hover:bg-slate-50'
+                }`;
+                btn.innerText = idx + 1;
+                btn.onclick = () => renderQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        // 4. UPDATE INTERACTIVE PROGRESS STATS
+        function updateStats() {
+            const answeredCount = examData.filter(q => q.userAnswer !== null).length;
+            const totalCount = examData.length;
+            const percentage = Math.round((answeredCount / totalCount) * 100);
+
+            // Progress text and bar
+            document.getElementById('progressText').innerText = `${answeredCount}/${totalCount} Answered`;
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+
+            // Section counts
+            const secA = examData.filter(q => q.section === 'A');
+            const secB = examData.filter(q => q.section === 'B');
+            const secC = examData.filter(q => q.section === 'C');
+
+            document.getElementById('secAProgress').innerText = `${secA.filter(q => q.userAnswer !== null).length}/${secA.length}`;
+            document.getElementById('secBProgress').innerText = `${secB.filter(q => q.userAnswer !== null).length}/${secB.length}`;
+            document.getElementById('secCProgress').innerText = `${secC.filter(q => q.userAnswer !== null).length}/${secC.length}`;
+
+            // Handle Submit Button visibility
+            if (answeredCount >= totalCount) {
+                document.getElementById('submitExamBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('submitExamBtn').classList.add('hidden');
+            }
+        }
+
+        // 5. JUMP TO SPECIFIC EXAM SECTIONS
+        function jumpToSection(sectionLetter) {
+            const idx = examData.findIndex(q => q.section === sectionLetter);
+            if (idx !== -1) {
+                renderQuestion(idx);
+            }
+        }
+
+        // 6. DETAILED RENDER FOR INDIVIDUAL QUESTIONS
+        function renderQuestion(idx) {
+            currentIdx = idx;
+            stopNarrating();
+
+            // Manage grid active highlight
+            examData.forEach((_, gridIdx) => {
+                const btn = document.getElementById(`grid-btn-${gridIdx}`);
+                if (btn) {
+                    btn.classList.remove('ring-2', 'ring-indigo-400', 'scale-105');
+                }
+            });
+            const activeGridBtn = document.getElementById(`grid-btn-${idx}`);
+            if (activeGridBtn) {
+                activeGridBtn.classList.add('ring-2', 'ring-indigo-400', 'scale-105');
+            }
+
+            const q = examData[idx];
+            const container = document.getElementById('questionContainer');
+            container.innerHTML = '';
+
+            // Layout Container Header
+            let sectionTitle = "";
+            let sectionInstruction = "";
+            if (q.section === 'A') {
+                sectionTitle = "Section A: Vocabulary Matching";
+                sectionInstruction = "Directions: Match the key words in Column A with their correct definitions in Column B.";
+            } else if (q.section === 'B') {
+                sectionTitle = "Section B: Sentence Completion";
+                sectionInstruction = "Directions: Fill in the blank space with the most appropriate word from the Word Bank.";
+            } else {
+                sectionTitle = "Section C: Multiple Choice Grammar";
+                sectionInstruction = "Directions: Choose the correct option (A, B, C, or D) that best completes the sentence grammatically.";
+            }
+
+            const headerHTML = `
+                <div class="mb-4">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">${sectionTitle}</span>
+                    <h2 class="text-xs text-slate-400 font-semibold mt-1">${sectionInstruction}</h2>
+                    <div class="mt-2 text-slate-500 font-bold text-sm">Question ${idx + 1} of ${examData.length}</div>
+                </div>
+            `;
+
+            let bodyHTML = '';
+
+            // MATCHING QUESTION TYPE (SECTION A)
+            if (q.type === 'match') {
+                const keywordItem = matchingColumns.A.find(item => item.id === q.wordId);
+                
+                bodyHTML = `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl">
+                            <p class="text-xs font-semibold text-slate-500">Key Word to Match:</p>
+                            <h3 class="text-xl font-extrabold text-indigo-900 mt-1">${keywordItem.text}</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2.5 max-h-[300px] overflow-y-auto custom-scrollbar pr-1">
+                            ${matchingColumns.B.map(opt => {
+                                let cardBgClass = "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50";
+                                let checkIcon = '';
+
+                                if (q.userAnswer !== null) {
+                                    if (opt.key === q.correctOption) {
+                                        cardBgClass = "bg-emerald-50 border-emerald-300 text-emerald-900 ring-1 ring-emerald-500";
+                                        checkIcon = `
+                                            <span class="p-1 bg-emerald-600 text-white rounded-full">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                            </span>`;
+                                    } else if (opt.key === q.userAnswer) {
+                                        cardBgClass = "bg-rose-50 border-rose-300 text-rose-900 ring-1 ring-rose-500";
+                                        checkIcon = `
+                                            <span class="p-1 bg-rose-600 text-white rounded-full">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                            </span>`;
+                                    } else {
+                                        cardBgClass = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                                    }
+                                }
+
+                                const onClickAttr = q.userAnswer === null ? `onclick="handleAnswer('${opt.key}')"` : '';
+
+                                return `
+                                    <button ${onClickAttr} class="w-full text-left p-3 border rounded-xl flex items-start space-x-3 transition-all text-xs ${cardBgClass}">
+                                        <span class="flex-none font-bold px-2 py-0.5 bg-slate-100 rounded text-slate-700">${opt.key}</span>
+                                        <span class="flex-grow">${opt.desc}</span>
+                                        ${checkIcon}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // GAP FILLING QUESTION TYPE (SECTION B)
+            else if (q.type === 'gapfill') {
+                const sentenceDisplay = q.questionText.replace('______', '<span class="px-3 py-1 bg-indigo-50 border-b-2 border-indigo-400 font-bold text-indigo-700 rounded-md">_______</span>');
+
+                bodyHTML = `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl leading-relaxed text-slate-700 font-medium">
+                            ${sentenceDisplay}
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                            ${sentenceWords.map(word => {
+                                let btnClass = "bg-white border-slate-200 hover:border-indigo-200 hover:bg-indigo-50 text-slate-700";
+                                let statusIcon = '';
+
+                                if (q.userAnswer !== null) {
+                                    if (word === q.correctOption) {
+                                        btnClass = "bg-emerald-50 border-emerald-300 text-emerald-900 ring-1 ring-emerald-500 font-bold";
+                                        statusIcon = '✓';
+                                    } else if (word === q.userAnswer) {
+                                        btnClass = "bg-rose-50 border-rose-300 text-rose-900 ring-1 ring-rose-500 font-bold";
+                                        statusIcon = '✗';
+                                    } else {
+                                        btnClass = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                                    }
+                                }
+
+                                const onClickAttr = q.userAnswer === null ? `onclick="handleAnswer('${word}')"` : '';
+
+                                return `
+                                    <button ${onClickAttr} class="p-3 border rounded-xl font-semibold text-xs transition-all flex items-center justify-center space-x-1.5 ${btnClass}">
+                                        <span>${word}</span>
+                                        ${statusIcon ? `<span class="text-xs">${statusIcon}</span>` : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // MCQ QUESTION TYPE (SECTION C)
+            else if (q.type === 'mcq') {
+                bodyHTML = `
+                    <div class="space-y-4">
+                        <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl leading-relaxed text-slate-800 font-bold text-sm">
+                            ${q.questionText}
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2.5">
+                            ${q.options.map(opt => {
+                                let cardBgClass = "bg-white border-slate-200 hover:border-slate-300 hover:bg-slate-50";
+                                let checkIcon = '';
+
+                                if (q.userAnswer !== null) {
+                                    if (opt === q.correctOption) {
+                                        cardBgClass = "bg-emerald-50 border-emerald-300 text-emerald-900 ring-1 ring-emerald-500";
+                                        checkIcon = `
+                                            <span class="p-1 bg-emerald-600 text-white rounded-full">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                            </span>`;
+                                    } else if (opt === q.userAnswer) {
+                                        cardBgClass = "bg-rose-50 border-rose-300 text-rose-900 ring-1 ring-rose-500";
+                                        checkIcon = `
+                                            <span class="p-1 bg-rose-600 text-white rounded-full">
+                                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
+                                            </span>`;
+                                    } else {
+                                        cardBgClass = "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                                    }
+                                }
+
+                                const onClickAttr = q.userAnswer === null ? `onclick="handleAnswer('${opt}')"` : '';
+
+                                return `
+                                    <button ${onClickAttr} class="w-full text-left p-3.5 border rounded-xl flex items-center justify-between transition-all text-xs ${cardBgClass}">
+                                        <span>${opt}</span>
+                                        ${checkIcon}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Append bilingual explanations immediately below if question is answered
+            let explanationHTML = '';
+            if (q.userAnswer !== null) {
+                const isCorrect = q.userAnswer === q.correctOption;
+                explanationHTML = `
+                    <div class="mt-5 border-t border-slate-100 pt-4 animate-fade-in">
+                        <div class="flex items-center space-x-2 mb-2">
+                            ${isCorrect 
+                                ? '<span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase rounded-md">Correct!</span>' 
+                                : '<span class="px-2 py-0.5 bg-rose-100 text-rose-800 text-[10px] font-extrabold uppercase rounded-md">Incorrect</span>'}
+                            <span class="text-xs text-slate-400 font-semibold">Answer Guide & Rationalization</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-indigo-50/50 rounded-xl p-3 border border-indigo-100/40">
+                                <p class="text-[10px] text-indigo-500 font-extrabold uppercase mb-1 flex items-center space-x-1">
+                                    <span>🇬🇧 English Explanation</span>
+                                </p>
+                                <p class="text-xs text-slate-700 leading-relaxed font-medium">${q.explanationEN}</p>
+                            </div>
+                            <div class="bg-indigo-50/50 rounded-xl p-3 border border-indigo-100/40">
+                                <p class="text-[10px] text-indigo-500 font-extrabold uppercase mb-1 flex items-center space-x-1">
+                                    <span>🇪🇹 Amharic Explanation</span>
+                                </p>
+                                <p class="text-xs text-slate-700 leading-relaxed font-medium">${q.explanationAM}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = headerHTML + bodyHTML + explanationHTML;
+
+            // Handle bottom state button options
+            document.getElementById('backBtn').disabled = idx === 0;
+            
+            // Adjust Question Grid Colors
+            updateGridButtonColors();
+        }
+
+        // 7. HANDLE OPTION SELECTION (Instant auto-grading of selected option)
+        function handleAnswer(answer) {
+            const q = examData[currentIdx];
+            if (q.userAnswer !== null) return; // already answered
+
+            q.userAnswer = answer;
+            
+            // Re-render immediately to show visual feedback & explanations
+            renderQuestion(currentIdx);
+            updateStats();
+
+            // Speak the feedback
+            const isCorrect = answer === q.correctOption;
+            const phrase = isCorrect 
+                ? `Correct! The answer is ${q.correctOption}.` 
+                : `Incorrect. You chose ${answer}. The correct answer is ${q.correctOption}.`;
+            speakText(phrase);
+        }
+
+        // 8. UPDATE NAVIGATION GRID SELECTIONS
+        function updateGridButtonColors() {
+            examData.forEach((q, idx) => {
+                const btn = document.getElementById(`grid-btn-${idx}`);
+                if (btn) {
+                    if (q.userAnswer !== null) {
+                        const isCorrect = q.userAnswer === q.correctOption;
+                        if (isCorrect) {
+                            btn.className = "h-8 w-8 text-xs font-bold rounded-lg border transition-all flex items-center justify-center bg-emerald-600 border-emerald-600 text-white shadow-sm";
+                        } else {
+                            btn.className = "h-8 w-8 text-xs font-bold rounded-lg border transition-all flex items-center justify-center bg-rose-600 border-rose-600 text-white shadow-sm";
+                        }
+                    } else {
+                        btn.className = "h-8 w-8 text-xs font-bold rounded-lg border transition-all flex items-center justify-center bg-white border-slate-200 text-slate-500 hover:border-indigo-300 hover:bg-slate-50";
+                    }
+                }
+            });
+            // highlight active again
+            const activeBtn = document.getElementById(`grid-btn-${currentIdx}`);
+            if (activeBtn) {
+                activeBtn.classList.add('ring-2', 'ring-indigo-400', 'scale-105');
+            }
+        }
+
+        // 9. NAVIGATION LOGIC
+        function navigatePrev() {
+            if (currentIdx > 0) {
+                renderQuestion(currentIdx - 1);
+            }
+        }
+
+        function navigateNext() {
+            if (currentIdx < examData.length - 1) {
+                renderQuestion(currentIdx + 1);
+            } else {
+                showModal("End of ExamReached", "You've reached the last question. Verify your answers using the progress grid, then click 'Submit Exam' when you're done!");
+            }
+        }
+
+        // 10. SUBMIT EXAM & SHOW COMPREHENSIVE TEACHER/STUDENT DASHBOARD
+        function confirmSubmission() {
+            const unanswered = examData.filter(q => q.userAnswer === null).length;
+            if (unanswered > 0) {
+                showModal("Incomplete Questions", `You still have ${unanswered} unanswered question(s). Please fill out all answers before final submission.`);
+                return;
+            }
+
+            // Create customized confirmation modal options
+            const footer = document.getElementById('modalFooter');
+            footer.innerHTML = `
+                <button onclick="closeModal()" class="px-4 py-2 border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold rounded-lg">Cancel</button>
+                <button onclick="processFinalSubmission()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg">Yes, Submit Now</button>
+            `;
+            showModal("Submit Exam?", "Are you sure you want to finish the exam and view your grade results?", false);
+        }
+
+        function processFinalSubmission() {
+            closeModal();
+            examFinished = true;
+
+            // Stop any ongoing narrating
+            stopNarrating();
+
+            // Calculate final scores
+            const total = examData.length;
+            const correctCount = examData.filter(q => q.userAnswer === q.correctOption).length;
+            const percentScore = Math.round((correctCount / total) * 100);
+
+            const scoreSecA = examData.filter(q => q.section === 'A' && q.userAnswer === q.correctOption).length;
+            const totalSecA = examData.filter(q => q.section === 'A').length;
+
+            const scoreSecB = examData.filter(q => q.section === 'B' && q.userAnswer === q.correctOption).length;
+            const totalSecB = examData.filter(q => q.section === 'B').length;
+
+            const scoreSecC = examData.filter(q => q.section === 'C' && q.userAnswer === q.correctOption).length;
+            const totalSecC = examData.filter(q => q.section === 'C').length;
+
+            // Populate dashboard
+            document.getElementById('rName').innerText = studentName;
+            document.getElementById('rId').innerText = studentId;
+
+            document.getElementById('finalScoreText').innerText = `${correctCount} / ${total} (${percentScore}%)`;
+
+            // Grade Feedback text & style adjustments
+            const feedText = document.getElementById('gradeFeedbackText');
+            if (percentScore >= 85) {
+                feedText.innerText = "🌟 Excellent! Outstanding Achievement!";
+                feedText.className = "text-lg font-bold text-emerald-400 mt-2";
+            } else if (percentScore >= 70) {
+                feedText.innerText = "👍 Well Done! Satisfactory Pass!";
+                feedText.className = "text-lg font-bold text-indigo-300 mt-2";
+            } else {
+                feedText.innerText = "📚 Keep Studying. Needs Improvement!";
+                feedText.className = "text-lg font-bold text-rose-300 mt-2";
+            }
+
+            document.getElementById('secAScore').innerText = `${scoreSecA} / ${totalSecA}`;
+            document.getElementById('secBScore').innerText = `${scoreSecB} / ${totalSecB}`;
+            document.getElementById('secCScore').innerText = `${scoreSecC} / ${totalSecC}`;
+
+            // Generate Diagnostic review rows
+            const reviewList = document.getElementById('reviewList');
+            reviewList.innerHTML = '';
+
+            examData.forEach((q, idx) => {
+                const isCorrect = q.userAnswer === q.correctOption;
+                const statusBorder = isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20';
+                const statusBadge = isCorrect 
+                    ? '<span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">Correct</span>' 
+                    : '<span class="px-2.5 py-0.5 bg-rose-100 text-rose-800 text-[10px] font-bold rounded-full">Incorrect</span>';
+
+                const cardHTML = `
+                    <div class="border rounded-2xl p-4 sm:p-5 transition-all ${statusBorder}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-slate-500">Question ${idx + 1} (${q.section === 'A' ? 'Matching' : q.section === 'B' ? 'Sentence Completion' : 'Grammar'})</span>
+                            ${statusBadge}
+                        </div>
+
+                        <div class="text-xs font-semibold text-slate-800 mb-3">
+                            ${q.questionText}
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mb-3">
+                            <div class="p-2.5 bg-white/70 border border-slate-100 rounded-xl">
+                                <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Your Choice</span>
+                                <span class="font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}">${q.userAnswer || 'Skipped'}</span>
+                            </div>
+                            <div class="p-2.5 bg-white/70 border border-slate-100 rounded-xl">
+                                <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wide">Correct Answer</span>
+                                <span class="font-bold text-emerald-700">${q.correctOption}</span>
+                            </div>
+                        </div>
+
+                        <!-- Bilingual explanation in diagnostics -->
+                        <div class="bg-white/80 border border-slate-100 rounded-xl p-3 grid grid-cols-1 md:grid-cols-2 gap-3 text-[11px]">
+                            <div>
+                                <strong class="text-indigo-600 block mb-0.5">🇬🇧 English Explanation</strong>
+                                <span class="text-slate-600">${q.explanationEN}</span>
+                            </div>
+                            <div>
+                                <strong class="text-indigo-600 block mb-0.5">🇪🇹 Amharic Explanation</strong>
+                                <span class="text-slate-600">${q.explanationAM}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                reviewList.insertAdjacentHTML('beforeend', cardHTML);
+            });
+
+            // Transition main exam screen out and results screen in
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            // Speak congratulatory sound message
+            speakText(`Thank you, ${studentName}. Your exam is submitted. You scored ${correctCount} out of 54.`);
+        }
+
+        // 11. DEDICATED NARRATOR (UK ENGLISH / BRITISH GOLDEN ACCENT)
+        function selectBritishVoice() {
+            if (typeof speechSynthesis === 'undefined') return;
+            const voices = speechSynthesis.getVoices();
+            // Look for Microsoft Hazel, Google UK English Female, or other UK English systems
+            let selectVoice = voices.find(v => v.lang.includes('en-GB'));
+            if (!selectVoice) {
+                // fallback to general English or any voice
+                selectVoice = voices.find(v => v.lang.includes('en')) || voices[0];
+            }
+            speakerVoice = selectVoice;
+        }
+
+        // Make sure voices are loaded completely
+        if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = selectBritishVoice;
+        }
+
+        function speakText(text) {
+            if (typeof speechSynthesis === 'undefined') return;
+            speechSynthesis.cancel(); // kill existing audio run first
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (!speakerVoice) selectBritishVoice();
+            if (speakerVoice) utterance.voice = speakerVoice;
+
+            // British attributes configurations
+            utterance.rate = 0.9; // clear, steady dictation speed
+            utterance.pitch = 1.05; // natural golden voice tone
+
+            utterance.onstart = () => {
+                speakActive = true;
+                document.getElementById('speakerOnIcon').classList.add('animate-spin');
+            };
+            utterance.onend = () => {
+                speakActive = false;
+                document.getElementById('speakerOnIcon').classList.remove('animate-spin');
+            };
+
+            speechSynthesis.speak(utterance);
+        }
+
+        function toggleNarratorVoice() {
+            if (speakActive) {
+                stopNarrating();
+            } else {
+                readActiveQuestion();
+            }
+        }
+
+        function stopNarrating() {
+            if (typeof speechSynthesis !== 'undefined') {
+                speechSynthesis.cancel();
+            }
+            speakActive = false;
+            document.getElementById('speakerOnIcon').classList.remove('animate-spin');
+        }
+
+        function readActiveQuestion() {
+            const q = examData[currentIdx];
+            if (!q) return;
+
+            let narrationString = q.narratorText;
+
+            if (q.type === 'match') {
+                narrationString += " Match this word against the choices below.";
+            } else if (q.type === 'gapfill') {
+                narrationString += " Complete the blank using the words given in the Word Bank.";
+            } else if (q.type === 'mcq') {
+                narrationString += ". Options are: " + q.options.join(", plus, ");
+            }
+
+            if (q.userAnswer !== null) {
+                narrationString += ` . You selected ${q.userAnswer}. The correct answer is ${q.correctOption}. Explanation: ${q.explanationEN}`;
+            }
+
+            speakText(narrationString);
+        }
+
+        // 12. NOTIFICATION ENGINE / EMAIL SUBMISSION SYSTEM
+        function sendEmailViaClient() {
+            const correctCount = examData.filter(q => q.userAnswer === q.correctOption).length;
+            const total = examData.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            const emailTo = "mesayferedegn2@gmail.com";
+            const subject = encodeURIComponent(`[EXAM SCORE] Grade 5 English Assessment - ${studentName} (${studentId})`);
+            
+            let bodyContent = `Official Grade 5 English Exam Result Report\n`;
+            bodyContent += `==========================================\n`;
+            bodyContent += `Student Name : ${studentName}\n`;
+            bodyContent += `Student ID   : ${studentId}\n`;
+            bodyContent += `Date         : ${new Date().toLocaleDateString()}\n`;
+            bodyContent += `Total Score  : ${correctCount} / ${total} (${percentage}%)\n\n`;
+
+            bodyContent += `SECTIONAL PERFORMANCE:\n`;
+            const secA = examData.filter(q => q.section === 'A' && q.userAnswer === q.correctOption).length;
+            const secB = examData.filter(q => q.section === 'B' && q.userAnswer === q.correctOption).length;
+            const secC = examData.filter(q => q.section === 'C' && q.userAnswer === q.correctOption).length;
+            bodyContent += `- Section A Vocabulary: ${secA}/8 Correct\n`;
+            bodyContent += `- Section B Gap Fill  : ${secB}/7 Correct\n`;
+            bodyContent += `- Section C Grammar   : ${secC}/39 Correct\n\n`;
+
+            bodyContent += `DETAILED LOGS:\n`;
+            examData.forEach((q, idx) => {
+                bodyContent += `${idx+1}. Question: ${q.questionText.slice(0, 60)}...\n`;
+                bodyContent += `   User Answer: ${q.userAnswer}\n`;
+                bodyContent += `   Correct: ${q.correctOption} (${q.userAnswer === q.correctOption ? 'PASS' : 'FAIL'})\n\n`;
+            });
+
+            const body = encodeURIComponent(bodyContent);
+            window.location.href = `mailto:${emailTo}?subject=${subject}&body=${body}`;
+        }
+
+        function copyScoresToClipboard() {
+            const correctCount = examData.filter(q => q.userAnswer === q.correctOption).length;
+            const total = examData.length;
+            const percentage = Math.round((correctCount / total) * 100);
+
+            let summary = `Student Name: ${studentName}\nID: ${studentId}\nScore: ${correctCount}/${total} (${percentage}%)\nDate: ${new Date().toLocaleDateString()}`;
+
+            // Fallback clipboard method requested by developer prompt
+            const el = document.createElement('textarea');
+            el.value = summary;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            // Notify user of successful copy action
+            showModal("Report Copied", "The score summary report has been successfully copied to your clipboard. You can paste it into an email or any text editor!");
+        }
+
+        // 13. CUSTOM DIALOG MODAL CONTROLS
+        function showModal(title, text, showDefaultFooter = true) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerText = text;
+
+            const footer = document.getElementById('modalFooter');
+            if (showDefaultFooter) {
+                footer.innerHTML = `
+                    <button onclick="closeModal()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md transition-all">Okay, Got it</button>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        // Init action on page load
+        window.onload = function() {
+            initExamData();
+        };
+    </script>
+</body>
+</html>
